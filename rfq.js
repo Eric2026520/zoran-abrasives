@@ -4,7 +4,7 @@ const fields = {
   belts: ['Belt width × length', 'Grade or current reference'],
   drums: ['Diameter × width × bore', 'Machine and keyway'],
   discs: ['Diameter and hole pattern', 'Grit and attachment'],
-  diamond: ['Workpiece material', 'Belt dimensions', 'Machine', 'Target finish or Ra'],
+  diamond: ['Workpiece material', 'Abrasive format and dimensions', 'Machine', 'Target finish or Ra'],
   rollers: ['Working length × diameter × bore', 'Machine and end fittings'],
   quick: ['Disc diameter', 'Attachment and grade'],
 };
@@ -49,5 +49,3 @@ form.addEventListener('submit', event => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.querySelector('#outputs').textContent = 'Inquiry downloaded. It has not been sent.';
 });
-
-
