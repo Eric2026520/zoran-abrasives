@@ -1,0 +1,47 @@
+const form = document.querySelector('#rfq');
+const product = form.elements.Product;
+const fields = {
+  belts: ['Belt width × length', 'Grade or current reference'],
+  drums: ['Diameter × width × bore', 'Machine and keyway'],
+  discs: ['Diameter and hole pattern', 'Grit and attachment'],
+  diamond: ['Workpiece material', 'Belt dimensions', 'Machine', 'Target finish or Ra'],
+  rollers: ['Working length × diameter × bore', 'Machine and end fittings'],
+  quick: ['Disc diameter', 'Attachment and grade'],
+};
+const drafts = new Map();
+let current = '';
+function updateFields() {
+  const extra = document.querySelector('#extra');
+  drafts.set(current, new Map(Array.from(extra.querySelectorAll('input'), input => [input.name, input.value])));
+  current = product.value;
+  extra.replaceChildren(...(fields[current] || []).map(name => {
+    const label = document.createElement('label');
+    label.textContent = name + ' (optional)';
+    const input = document.createElement('input');
+    input.name = name;
+    input.value = drafts.get(current)?.get(name) || '';
+    label.append(input);
+    return label;
+  }));
+}
+product.addEventListener('change', updateFields);
+document.querySelectorAll('[data-product]').forEach(link => {
+  link.addEventListener('click', () => {
+    product.value = link.dataset.product;
+    updateFields();
+  });
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  data.set('Product', product.selectedOptions[0].textContent);
+  const body = [...data].filter(([, value]) => value.trim()).map(([name, value]) => name + ': ' + value).join('\n');
+  const url = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'zoran-abrasives-inquiry.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.querySelector('#outputs').textContent = 'Inquiry downloaded. It has not been sent.';
+});
+
