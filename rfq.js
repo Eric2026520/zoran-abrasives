@@ -24,6 +24,11 @@ function updateFields() {
     return label;
   }));
 }
+const requestedProduct = new URLSearchParams(window.location.search).get('product');
+if (Array.from(product.options).some(option => option.value === requestedProduct)) {
+  product.value = requestedProduct;
+  updateFields();
+}
 product.addEventListener('change', updateFields);
 document.querySelectorAll('[data-product]').forEach(link => {
   link.addEventListener('click', () => {
@@ -44,4 +49,5 @@ form.addEventListener('submit', event => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.querySelector('#outputs').textContent = 'Inquiry downloaded. It has not been sent.';
 });
+
 
