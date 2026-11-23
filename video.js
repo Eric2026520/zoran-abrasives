@@ -32,32 +32,26 @@ document.querySelectorAll('.video-card video').forEach(video => {
 
   const controls = document.createElement('div');
   controls.className = 'video-tools';
-  if (video.hasAttribute('data-silent')) {
-    const note = document.createElement('span');
-    note.textContent = 'Silent source video';
-    controls.append(note);
-  } else {
-    const label = document.createElement('label');
-    label.textContent = 'Volume';
-    const volume = document.createElement('input');
-    volume.type = 'range';
-    volume.min = '0';
-    volume.max = '100';
-    function syncVolume() {
-      volume.value = String(Math.round(video.muted ? 0 : video.volume * 100));
-      volume.setAttribute('aria-valuetext', volume.value + '%');
-    }
-    syncVolume();
-    volume.addEventListener('input', () => {
-      const level = Number(volume.value) / 100;
-      video.volume = level;
-      video.muted = level === 0;
-      syncVolume();
-    });
-    video.addEventListener('volumechange', syncVolume);
-    label.append(volume);
-    controls.append(label);
+  const label = document.createElement('label');
+  label.textContent = 'Volume';
+  const volume = document.createElement('input');
+  volume.type = 'range';
+  volume.min = '0';
+  volume.max = '100';
+  function syncVolume() {
+    volume.value = String(Math.round(video.muted ? 0 : video.volume * 100));
+    volume.setAttribute('aria-valuetext', volume.value + '%');
   }
+  syncVolume();
+  volume.addEventListener('input', () => {
+    const level = Number(volume.value) / 100;
+    video.volume = level;
+    video.muted = level === 0;
+    syncVolume();
+  });
+  video.addEventListener('volumechange', syncVolume);
+  label.append(volume);
+  controls.append(label);
 
   const button = document.createElement('button');
   button.type = 'button';
