@@ -48,11 +48,20 @@ form.addEventListener('submit', event => {
   const data = new FormData(form);
   data.set('Product', product.selectedOptions[0].textContent);
   const body = [...data].filter(([, value]) => value.trim()).map(([name, value]) => name + ': ' + value).join('\n');
+  const status = document.querySelector('#outputs');
+  if (event.submitter?.value !== 'download') {
+    const salesAddress = document.querySelector('#sales-email').href;
+    const subject = encodeURIComponent('Zoran Abrasives inquiry');
+    const message = encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+    status.textContent = 'Review and send the draft in your email app. You can also download the inquiry.';
+    window.location.href = salesAddress + '?subject=' + subject + '&body=' + message;
+    return;
+  }
   const url = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
   link.download = 'zoran-abrasives-inquiry.txt';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector('#outputs').textContent = 'Inquiry downloaded. It has not been sent.';
+  status.textContent = 'Inquiry downloaded. Attach the file to your email to Abrasives Export Sales.';
 });

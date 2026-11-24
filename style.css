@@ -93,6 +93,10 @@ section[id] { scroll-margin-top: 1rem; }
 
 .quote-layout { display: grid; grid-template-columns: 1fr 1.75fr; gap: clamp(1.25rem,4vw,3.2rem); }
 .quote-copy p { max-width: 44ch; color: var(--muted); margin-top: .65rem; }
+.quote-contact { display: grid; gap: 1rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); font-style: normal; }
+.quote-contact div { display: grid; gap: .15rem; }
+.quote-contact span { color: var(--muted); }
+.quote-contact a { justify-self: start; overflow-wrap: anywhere; }
 #rfq { padding: clamp(1rem,3vw,1.7rem); }
 .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1rem; }
 label { display: block; margin-bottom: .9rem; font-weight: 650; }
@@ -100,10 +104,16 @@ input, select, textarea { width: 100%; display: block; margin-top: .25rem; min-h
 select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg, transparent 50%, #40566e 50%), linear-gradient(135deg, #40566e 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 10px) 50%; background-repeat: no-repeat; background-size: 6px 6px; }
 textarea { min-height: 95px; resize: vertical; }
 #delivery-note { color: var(--muted); margin-bottom: .8rem; }
+.quote-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.button-secondary { background: white; border-color: #79899a; }
+.button-secondary:hover { background: var(--paper); border-color: var(--ink); }
 #outputs:not(:empty) { margin-top: .7rem; }
 .site-footer { background: var(--deep); color: white; }
 .footer-layout { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.25rem; padding-block: 1.5rem; }
 .footer-layout a { text-decoration: none; }
+.footer-contact { display: grid; gap: .15rem; }
+.footer-contact span { color: #d1dce8; }
+.footer-contact a[href^="mailto:"] { text-decoration: underline; text-underline-offset: .16em; overflow-wrap: anywhere; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .detail-main { padding-top: 1.5rem; padding-bottom: 3.5rem; }

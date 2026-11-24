@@ -182,7 +182,21 @@
     </section>
 
     <section class="container section-space quote-layout" id="quote">
-      <div class="quote-copy"><h2>Request a quote</h2><p>Start with your application, current abrasive or drawing reference. Include the destination and expected quantity to scope the order.</p></div>
+      <div class="quote-copy">
+        <h2>Request a quote</h2>
+        <p>Start with your application, current abrasive or drawing reference. Include the destination and expected quantity to scope the order.</p>
+        <address class="quote-contact">
+          <div>
+            <strong>Abrasives Export Sales</strong>
+            <a class="text-link" id="sales-email" href="mailto:sales@zoranabrasives.com">sales@zoranabrasives.com</a>
+          </div>
+          <div>
+            <strong>Hong Kong Office</strong>
+            <span>ZORAN TECHNOLOGY (HK) CO., LTD.</span>
+            <span>Room S007, 2/F The Capital,<br>61-65 Chatham Road South,<br>Tsim Sha Tsui, Hong Kong</span>
+          </div>
+        </address>
+      </div>
       <form id="rfq">
         <div class="form-grid">
           <label>Company<input name="Company" required autocomplete="organization"></label>
@@ -203,15 +217,22 @@
         </div>
         <div id="extra" class="form-grid"></div>
         <label>Tell us what you need<textarea name="Requirements" required placeholder="Application, expected quantity or current abrasive reference"></textarea></label>
-        <p id="delivery-note">Prepare a downloadable inquiry. Online delivery is not connected yet.</p>
-        <button class="button" id="submit">Download inquiry</button>
+        <p id="delivery-note">Open a draft in your email app, or download the inquiry and attach it to an email.</p>
+        <div class="quote-actions">
+          <button class="button" type="submit" value="email">Open email draft</button>
+          <button class="button button-secondary" type="submit" value="download">Download inquiry</button>
+        </div>
         <p id="outputs" role="status"></p>
       </form>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-layout">
-      <a class="brand" href="index.html">Zoran Abrasives</a>
+      <div class="footer-contact">
+        <a class="brand" href="index.html">Zoran Abrasives</a>
+        <span>ZORAN TECHNOLOGY (HK) CO., LTD.</span>
+        <a href="mailto:sales@zoranabrasives.com">sales@zoranabrasives.com</a>
+      </div>
       <div class="footer-links">
         <a href="index.html#products">Products</a>
         <a href="index.html#videos">Process videos</a>
