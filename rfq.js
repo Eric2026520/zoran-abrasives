@@ -6,6 +6,13 @@ const fields = {
   discs: ['Diameter and hole pattern', 'Grit and attachment'],
   diamond: ['Workpiece material', 'Abrasive format and dimensions', 'Machine', 'Target finish or Ra'],
   rollers: ['Working length × diameter × bore', 'Machine and end fittings'],
+  'pcb-rollers': [
+    'PCB process or line stage',
+    'Machine model and end fittings',
+    'Current roller part number',
+    'Working length × outer diameter × bore',
+    'Acceptance target (Ra, copper removal or flatness)',
+  ],
   quick: ['Disc diameter', 'Attachment and grade'],
 };
 const drafts = new Map();
