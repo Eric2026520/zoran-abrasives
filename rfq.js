@@ -7,7 +7,7 @@ const fields = {
   diamond: ['Workpiece material', 'Abrasive format and dimensions', 'Machine', 'Target finish or Ra'],
   rollers: ['Working length × diameter × bore', 'Machine and end fittings'],
   'pcb-rollers': [
-    'PCB process or line stage',
+    'Brushing or grinding step',
     'Machine model and end fittings',
     'Current roller part number',
     'Working length × outer diameter × bore',
