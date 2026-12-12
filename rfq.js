@@ -1,6 +1,8 @@
 const form = document.querySelector('#rfq');
 const product = form.elements.Product;
 const fields = {
+  'coated-belts': ['Belt width × loop length', 'Abrasive, backing and grade', 'Joint and wet or dry operation'],
+  'flap-discs': ['Disc diameter and bore', 'Disc type, abrasive and grade', 'Backing and machine model'],
   belts: ['Belt width × length', 'Grade or current reference'],
   drums: ['Diameter × width × bore', 'Machine and keyway'],
   discs: ['Diameter and hole pattern', 'Grit and attachment'],
